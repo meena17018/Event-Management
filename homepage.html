@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management - Home</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        nav {
+            background: #2c3e50;
+            padding: 15px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 25px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #1abc9c;
+        }
+        .hero-section {
+            width: 100%;
+            height: 95vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            position: absolute;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 48px;
+            font-weight: bold;
+            text-shadow: 0 0 15px black;
+            text-align: center;
+            z-index: 5;
+        }
+
+        .event-title {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.6);
+            text-align: center;
+            color: white;
+            padding: 15px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            padding: 15px;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 5px;
+            user-select: none;
+            z-index: 10;
+        }
+
+        .prev:hover, .next:hover {
+            background: rgba(0,0,0,0.8);
+        }
+
+        .prev { left: 20px; }
+        .next { right: 20px; }
+
+        .zigzag {
+            display: flex;
+            margin: 40px auto;
+            max-width: 75%;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .zigzag img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .zigzag.reverse {
+            flex-direction: row-reverse;
+        }
+
+        @media(max-width: 768px) {
+            .zigzag, .zigzag.reverse {
+                flex-direction: column;
+            }
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        footer a {
+            color: #1abc9c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .profile-icon img {
+    transition: 0.3s;
+}
+
+.profile-icon img:hover {
+    transform: scale(1.15);
+    box-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+
+    </style>
+</head>
+
+<body>
+
+   
+<nav class="d-flex justify-content-between align-items-center px-4">
+    
+    <div>
+        <a href="homepage.html">Home</a>
+        <a href="events.html">Events</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+
+    <div>
+        <a href="profile.html" class="profile-icon">
+            <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png" 
+                 width="35" height="35" 
+                 style="border-radius: 50%; background:white; padding:4px;">
+        </a>
+    </div>
+
+</nav>
+
+
+    <div class="hero-section">
+
+        <div class="hero-text">Welcome to Event Management System</div>
+
+        <div class="slide">
+            <img src="wedding.png">
+            <div class="event-title">Wedding Event</div>
+        </div>
+
+        <div class="slide">
+            <img src="pexels-apasaric-2484848.jpg">
+            <div class="event-title">Naming Ceremony</div>
+        </div>
+
+        <div class="slide">
+            <img src="engage.png">
+            <div class="event-title">Engagement Event</div>
+        </div>
+
+        <div class="slide">
+            <img src="wedding.png">
+            <div class="event-title">Baby Shower</div>
+        </div>
+
+        
+        <a class="prev" onclick="moveSlide(-1)">&#10094;</a>
+        <a class="next" onclick="moveSlide(1)">&#10095;</a>
+
+    </div>
+
+<a href="eventbookingform.html" class="card-link">
+<div class="zigzag">
+    <div style="flex: 1;">
+        <img src="wedding.png" alt="">
+    </div>
+    <div style="flex: 1; padding: 20px;">
+        <h3>Wedding Event</h3>
+        <p>We plan beautiful weddings with decoration, catering, photography and venue management.</p>
+        <small>Last updated 3 mins ago</small>
+    </div>
+</div>
+</a>
+
+<a href="eventbookingform.html" class="card-link">
+<div class="zigzag reverse">
+    <div style="flex: 1;">
+        <img src="pexels-apasaric-2484848.jpg" alt="">
+    </div>
+    <div style="flex: 1; padding: 20px;">
+        <h3>Naming Ceremony</h3>
+        <p>Traditional naming ceremonies with themed décor, food and cultural arrangements.</p>
+        <small>Last updated 5 mins ago</small>
+    </div>
+</div>
+</a>
+
+<a href="eventbookingform.html" class="card-link">
+<div class="zigzag">
+    <div style="flex: 1;">
+        <img src="engage.png" alt="">
+    </div>
+    <div style="flex: 1; padding: 20px;">
+        <h3>Engagement Event</h3>
+        <p>Elegant engagement setups including rings ceremony, stage decor and photography.</p>
+        <small>Last updated 12 mins ago</small>
+    </div>
+</div>
+</a>
+
+<a href="eventbookingform.html" class="card-link">
+<div class="zigzag reverse">
+    <div style="flex: 1;">
+        <img src="engage.png" alt="">
+    </div>
+    <div style="flex: 1; padding: 20px;">
+        <h3>Baby Shower</h3>
+        <p>Joyful baby shower celebrations with balloon décor, cake table and theme organisers.</p>
+        <small>Last updated 20 mins ago</small>
+    </div>
+</div>
+</a>
+
+    <footer>
+        <p>© 2025 Event Management System. All Rights Reserved.</p>
+        <p>Contact us: <a href="mailto:event@gmail.com">event@gmail.com</a> | Phone: +91 98765 43210</p>
+    </footer>
+
+    
+<script>
+
+const UserContext = (function () {
+    let currentUser = null;
+
+    function loadUser() {
+        try {
+            const user = JSON.parse(localStorage.getItem("user"));
+            if (user && user.email) {
+                currentUser = user;
+                return currentUser;
+            } else {
+                currentUser = null;
+                return null;
+            }
+        } catch (e) {
+            currentUser = null;
+            return null;
+        }
+    }
+
+    function saveUser(user) {
+        currentUser = user;
+        localStorage.setItem("user", JSON.stringify(user));
+    }
+
+    function removeUser() {
+        currentUser = null;
+        localStorage.removeItem("user");
+    }
+
+    function getUser() {
+        if (!currentUser) return loadUser();
+        return currentUser;
+    }
+
+    function requireLogin(redirectUrl = "index.html") {
+        const user = getUser();
+        if (!user || !user.email) {
+            alert("Please login first!");
+            removeUser();
+            window.location.href = redirectUrl;
+        }
+        return user;
+    }
+
+    return {
+        getUser,
+        saveUser,
+        removeUser,
+        requireLogin
+    };
+})();
+</script>
+
+    <script>
+        let slideIndex = 0;
+        showSlides();
+
+        function showSlides() {
+            let slides = document.getElementsByClassName("slide");
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            slideIndex++;
+            if (slideIndex > slides.length) { slideIndex = 1; }
+            slides[slideIndex - 1].style.display = "block";
+            setTimeout(showSlides, 5000);
+        }
+
+        function moveSlide(n) {
+            slideIndex += n - 1;
+            showSlides();
+        }
+    </script>
+
+</body>
+</html>
